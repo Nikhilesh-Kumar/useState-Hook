@@ -11,12 +11,28 @@ function User(){
     })
 
 
-    function sendRequestHandler(){
+    /* function sendRequestHandler(){
         setUser((prev)=>({
             ...prev,
             requestSent: true
         }))
-    }
+    } */
+
+        function sendRequestHandler(){
+            setUser((prev)=>({
+                ...prev,
+                requestSent: !prev.requestSent  // Toggles between true and false on each click
+            }))
+        }
+
+        // function sendRequestHandler(){
+        //     setUser((prev)=>({
+        //         requestSent: !prev.requestSent    // Will not work and will behave the other way
+        //     }))
+        // }
+
+        
+
 
     return(
         <>
@@ -24,11 +40,11 @@ function User(){
                     <div className="flex gap-4 items-center "> 
                         <img src={user.image} className="h-14 w-14 object-cover rounded-full" alt="" />
                     <div>
-                        <p className="m-0">{user.name}</p>
+                        <p className="m-0 font-semibold">{user.name}</p>
                         <p className=" m-0 text-sm">{user.profession}</p>
                     </div>
                 </div>
-                <button onClick={sendRequestHandler} className="">{user.requestSent ? 'Request Sent' : 'Follow'}</button>
+                <button onClick={sendRequestHandler} className="border px-3 py-0.5 rounded-4xl text-sm font-semibold">{user.requestSent ? 'Request Sent' : 'Follow'}</button>
             </div>
         </>
     )
